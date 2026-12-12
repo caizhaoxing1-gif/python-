@@ -24,7 +24,6 @@ python init_db.py
 python app.py
 ```
 
-瀏覽器開啟 http://127.0.0.1:5000
 
 若 PowerShell 不允許啟用虛擬環境，可在 VS Code 終端機選擇 Command Prompt，或使用：
 ```cmd
