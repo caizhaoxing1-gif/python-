@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div><h1 class="h3 mb-1">新聞分析儀表板</h1><p class="text-secondary mb-0">蒐集新聞、摘要、分類與情緒分析</p></div>
+  <button id="crawlButton" class="btn btn-primary">更新新聞</button>
+</div>
+<div id="statusMessage" class="alert d-none" role="alert"></div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg"><div class="stat-card"><div class="text-secondary">今日新增</div><div id="todayCount" class="stat-number">—</div></div></div>
+  <div class="col-6 col-lg"><div class="stat-card"><div class="text-secondary">資料庫新聞總數</div><div id="totalCount" class="stat-number">—</div></div></div>
+  <div class="col-6 col-lg"><div class="stat-card"><div class="text-secondary">正面新聞</div><div id="positiveCount" class="stat-number">—</div></div></div>
+  <div class="col-6 col-lg"><div class="stat-card"><div class="text-secondary">中立新聞</div><div id="neutralCount" class="stat-number">—</div></div></div>
+  <div class="col-6 col-lg"><div class="stat-card"><div class="text-secondary">負面新聞</div><div id="negativeCount" class="stat-number">—</div></div></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-lg-8"><section class="panel"><h2 class="h6">所有已收錄新聞的每日趨勢</h2><p class="small text-secondary">依台灣日期統計；缺少發布日期的新聞使用收錄日期，無新聞的日期也會顯示為 0。</p><p id="trendEmpty" class="small text-secondary d-none"></p><canvas id="trendChart" height="110" aria-label="所有已收錄新聞每日數量趨勢"></canvas></section></div>
+  <div class="col-lg-4"><section class="panel"><h2 class="h6">情緒分析比例</h2><canvas id="sentimentChart" height="180" aria-label="正面、中立與負面新聞比例"></canvas><div id="sentimentLegend" class="sentiment-legend mt-3" aria-label="情緒顏色圖例"></div></section></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-lg-6"><section class="panel h-100"><h2 class="h6">新聞分類</h2><canvas id="categoryChart" height="150"></canvas></section></div>
+  <div class="col-lg-6"><section class="panel h-100"><h2 class="h6">熱門關鍵字 Top 20</h2><div id="keywordList" class="keyword-list">尚無資料</div></section></div>
+</div>
+<section class="panel mb-4">
+  <h2 class="h6 mb-3">新聞搜尋</h2>
+  <form id="searchForm" class="row g-2">
+    <div class="col-md-4"><input class="form-control" name="keyword" placeholder="搜尋標題或內文"></div>
+    <div class="col-md-2"><select class="form-select" name="category"><option value="">所有分類</option><option>科技</option><option>財經</option><option>政治</option><option>娛樂</option><option>運動</option><option>國際</option></select></div>
+    <div class="col-md-2"><select class="form-select" name="sentiment"><option value="">所有情緒</option><option value="Positive">正面</option><option value="Neutral">中立</option><option value="Negative">負面</option></select></div>
+    <div class="col-md-2"><input class="form-control" type="date" name="start_date" aria-label="開始日期"></div>
+    <div class="col-md-2"><input class="form-control" type="date" name="end_date" aria-label="結束日期"></div>
+    <div class="col-12"><button class="btn btn-outline-primary" type="submit">搜尋</button> <button class="btn btn-outline-secondary" type="reset">清除</button></div>
+  </form>
+</section>
+<section class="panel">
+  <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h6 mb-0">新聞列表</h2><span id="resultCount" class="text-secondary small"></span></div>
+  <div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>標題</th><th>分類</th><th>情緒</th><th>來源</th><th>日期</th></tr></thead>
+    <tbody id="newsTable"><tr><td colspan="5" class="text-center text-secondary">載入中…</td></tr></tbody>
+  </table></div>
+  <div class="d-flex justify-content-between align-items-center"><button id="prevPage" class="btn btn-sm btn-outline-secondary">上一頁</button><span id="pageInfo" class="small text-secondary"></span><button id="nextPage" class="btn btn-sm btn-outline-secondary">下一頁</button></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/app.js') }}"></script>{% endblock %}

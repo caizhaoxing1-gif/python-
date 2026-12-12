@@ -1,0 +1,66 @@
+[
+  {
+    "title": "示範：城市推出公共運輸到站資訊整合服務",
+    "summary": "此為虛構示範資料，展示科技類新聞的欄位與分類。",
+    "category": "科技",
+    "sentiment": "Positive",
+    "source": "示範資料",
+    "publish_time": "2026-12-08"
+  },
+  {
+    "title": "示範：研究團隊公開節能運算測試結果",
+    "summary": "此為虛構示範資料，展示科技研究主題。",
+    "category": "科技",
+    "sentiment": "Positive",
+    "source": "示範資料",
+    "publish_time": "2026-12-07"
+  },
+  {
+    "title": "示範：中小企業數位工具使用調查發布",
+    "summary": "此為虛構示範資料，展示財經類新聞的欄位與分類。",
+    "category": "財經",
+    "sentiment": "Neutral",
+    "source": "示範資料",
+    "publish_time": "2026-12-07"
+  },
+  {
+    "title": "示範：地方文化節公布今年活動規劃",
+    "summary": "此為虛構示範資料，展示活動消息的分類方式。",
+    "category": "娛樂",
+    "sentiment": "Positive",
+    "source": "示範資料",
+    "publish_time": "2026-12-06"
+  },
+  {
+    "title": "示範：國際研究機構發布海洋觀測報告",
+    "summary": "此為虛構示範資料，內容用於示範國際類別。",
+    "category": "國際",
+    "sentiment": "Neutral",
+    "source": "示範資料",
+    "publish_time": "2026-12-06"
+  },
+  {
+    "title": "示範：城市步行環境改善計畫進入評估階段",
+    "summary": "此為虛構示範資料，展示公共政策相關分類。",
+    "category": "政治",
+    "sentiment": "Neutral",
+    "source": "示範資料",
+    "publish_time": "2026-12-05"
+  },
+  {
+    "title": "示範：球隊因場地維護調整賽事時程",
+    "summary": "此為虛構示範資料，展示運動類新聞欄位。",
+    "category": "運動",
+    "sentiment": "Negative",
+    "source": "示範資料",
+    "publish_time": "2026-12-04"
+  },
+  {
+    "title": "示範：市場觀察報告提醒留意成本變化",
+    "summary": "此為虛構示範資料，展示財經類中立分析。",
+    "category": "財經",
+    "sentiment": "Negative",
+    "source": "示範資料",
+    "publish_time": "2026-12-03"
+  }
+]

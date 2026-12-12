@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ news.title }} - AI News Analysis{% endblock %}
+{% block content %}
+<a href="/" class="btn btn-sm btn-outline-secondary mb-3">← 返回儀表板</a>
+<article class="panel">
+  <div class="d-flex flex-wrap gap-2 mb-2"><span class="badge text-bg-primary">{{ news.category }}</span><span class="badge text-bg-secondary">{{ news.sentiment }}</span></div>
+  <h1 class="h3">{{ news.title }}</h1>
+  <p class="text-secondary small">{{ news.source }} · {{ timestamp_label }} {{ display_time.strftime("%Y-%m-%d %H:%M") if display_time else "時間未知" }}（台灣時間）</p>
+  <h2 class="h6 mt-4">新聞摘要</h2>
+  <div class="summary-box"><p class="mb-0">{{ summary }}</p></div>
+  <h2 class="h6 mt-4">新聞內容</h2>
+  <p class="news-content">{{ content or "RSS 來源未提供完整內文，請點擊原始新聞查看。" }}</p>
+  <a class="btn btn-primary" href="{{ news.url }}" target="_blank" rel="noopener noreferrer">閱讀原始新聞</a>
+</article>
+{% endblock %}

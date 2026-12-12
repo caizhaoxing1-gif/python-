@@ -1,0 +1,11 @@
+:root { --page-bg: #f4f6fa; --panel-bg: #fff; --ink: #202938; }
+body { background: var(--page-bg); color: var(--ink); }
+.stat-card, .panel { background: var(--panel-bg); border: 1px solid #e6eaf0; border-radius: 14px; padding: 1.15rem; box-shadow: 0 3px 14px rgba(20,35,60,.04); }
+.stat-number { font-size: 2rem; font-weight: 700; margin-top: .35rem; }
+.keyword-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.keyword-chip { background: #edf3ff; color: #2455a6; padding: .35rem .65rem; border-radius: 999px; font-size: .9rem; }
+.table th { color: #64748b; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+@media (max-width: 576px) { .stat-number { font-size: 1.5rem; } .panel { padding: .9rem; } }
+.sentiment-legend { display: flex; flex-wrap: wrap; gap: .55rem 1rem; }
+.sentiment-legend-item { display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; }
+.sentiment-swatch { width: .8rem; height: .8rem; display: inline-block; border-radius: 50%; flex: 0 0 auto; }
